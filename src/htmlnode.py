@@ -6,9 +6,7 @@ class HTMLNode:
         self.props = props
 
     def __repr__(self):
-        repr_str = "Current HTML Node:\n"
-        repr_str += f"Tag: {self.tag}\n Value: {self.value}\n Children: {self.children}\n Props: {self.props}"
-        return repr_str
+        return f"HTMLNode(tag={self.tag}, value={self.value}, children={self.children}, props={self.props})"
 
     def to_html(self):
         raise NotImplementedError
@@ -22,19 +20,13 @@ class HTMLNode:
 
 class LeafNode(HTMLNode):
     def __init__(self, tag, value=None, props=None):
-        super().__init__(tag, value, None, props)
-
-    def __repr__(self):
-        repr_str = "Current HTML Node:\n"
-        repr_str += f"Tag: {self.tag}\n Value: {self.value}\n Props: {self.props}"
-        return repr_str
+        super().__init__(tag=tag, value=value, children=None, props=props)
         
-
     def to_html(self):
-        if not self.value:
+        if self.value is None:
             raise ValueError("Leaf nodes must have a value to convert to HTML.")
         elif not self.tag:
-            return str(self.value)
+            return self.value
         else:
             return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
 

@@ -532,7 +532,7 @@ class TestSplitNodeLink(unittest.TestCase):
 
 class TestTextToTextNodes(unittest.TestCase):
         def test_text_to_textnodes(self):
-            text = 'This is **text** with an *italic* word and a `code block` and an ![image](https://i.imgur.com/zjjcJKZ.png) and a [link](https://boot.dev)'
+            text = 'This is **text** with an _italic_ word and a `code block` and an ![image](https://i.imgur.com/zjjcJKZ.png) and a [link](https://boot.dev)'
             result = text_to_textnodes(text)
             self.assertListEqual(result, [
                 TextNode("This is ", TextType.TEXT),
@@ -555,7 +555,7 @@ class TestTextToTextNodes(unittest.TestCase):
             ])
         
         def test_text_to_textnodes_only_markdown(self):
-            text = '**bold** *italic* `code` ![image](https://i.imgur.com/zjjcJKZ.png) [link](https://boot.dev)'
+            text = '**bold** _italic_ `code` ![image](https://i.imgur.com/zjjcJKZ.png) [link](https://boot.dev)'
             result = text_to_textnodes(text)
             self.assertListEqual(result, [
                 TextNode("bold", TextType.BOLD),
