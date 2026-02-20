@@ -1,11 +1,7 @@
 import os, sys, shutil
 
+from pathlib import Path
 from block_functions import markdown_to_html_node
-
-if (len(sys.argv) > 1):
-    base_path = sys.argv[1]
-else:
-    base_path = "/"
 
 def copy_content_recursive(source_dir_path, dest_dir_path):
     if not os.path.exists(dest_dir_path):
@@ -44,8 +40,8 @@ def generate_page(from_path, template_path, dest_path, base_path):
     title = extract_title(markdown_content)
     template = template.replace("{{ Title }}", title)
     template = template.replace("{{ Content }}", html)
-    template = template.replace('href="/', f'href="{base_path}')
-    template = template.replace('src="/', f'src="{base_path}')
+    template = template.replace('href="/', 'href="' + base_path)
+    template = template.replace('src="/', 'src="' + base_path)
 
     dest_dir_path = os.path.dirname(dest_path)
     if dest_dir_path != "":
@@ -59,8 +55,8 @@ def generate_pages_recursive(dir_path_content, template_path, dest_dir_path, bas
         curr_path = os.path.join(dir_path_content, item)
         dest_path = os.path.join(dest_dir_path, item)
         if os.path.isfile(curr_path):
-            generate_page(curr_path, template_path, dest_path.replace(".md", ".html"), base_path)
-            continue
-
-        generate_pages_recursive(curr_path, template_path, dest_path, base_path)
+            dest_path = Path(dest_path).with_suffix(".html")
+            generate_page(curr_path, template_path, dest_path, base_path)
+        else:
+            generate_pages_recursive(curr_path, template_path, dest_path, base_path)
 
